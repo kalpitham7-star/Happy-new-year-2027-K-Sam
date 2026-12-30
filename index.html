@@ -6,13 +6,13 @@
   <title>Happy New Year, K-Sam</title>
   <style>
     :root {
-      --card-bg: rgba(20, 24, 46, 0.92);
+      --card-bg: rgba(19, 24, 48, 0.92);
       --text-main: #ffffff;
-      --text-muted: #d7daf0;
+      --text-muted: #dce1f7;
       --accent-1: #ff5f6d;
       --accent-2: #ffc371;
       --pill-bg: rgba(255, 138, 165, 0.22);
-      --pill-border: rgba(255, 173, 193, 0.45);
+      --pill-border: rgba(255, 173, 193, 0.48);
     }
 
     * {
@@ -28,17 +28,14 @@
       padding: 24px 16px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-main);
-      background: linear-gradient(135deg, #27408b 0%, #6a38a8 42%, #d94e8f 76%, #ff8a65 100%);
-      background-size: 220% 220%;
-      animation: bgShift 14s ease infinite;
+      /* Keeps the original cyan/blue top-left, indigo mid, pink/coral bottom-right */
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.92) 0%, rgba(37, 99, 235, 0.65) 28%, transparent 56%),
+        radial-gradient(circle at 88% 88%, rgba(251, 113, 133, 0.88) 0%, rgba(249, 115, 22, 0.52) 34%, transparent 62%),
+        linear-gradient(145deg, #1d4ed8 0%, #2563eb 22%, #5b21b6 56%, #be185d 84%, #ea580c 100%);
+      background-attachment: fixed;
       overflow-x: hidden;
       position: relative;
-    }
-
-    @keyframes bgShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
     }
 
     /* Ambient sparkles & sprinkles layer */
@@ -54,7 +51,7 @@
       position: absolute;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 0 10px #fff, 0 0 22px rgba(255, 220, 150, 0.9);
+      box-shadow: 0 0 10px #fff, 0 0 22px rgba(186, 230, 253, 0.95);
       animation: twinkle var(--dur, 3.2s) ease-in-out infinite;
       opacity: 0;
     }
@@ -87,10 +84,10 @@
       max-width: 440px;
       background: var(--card-bg);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 28px;
       padding: 26px 24px 24px;
-      box-shadow: 0 24px 60px rgba(10, 12, 28, 0.55);
+      box-shadow: 0 24px 60px rgba(8, 13, 34, 0.62);
     }
 
     /* 8-segment progress bar */
@@ -109,7 +106,7 @@
     }
 
     .progress span.done {
-      background: linear-gradient(90deg, #ff7eb3, #ffb86c);
+      background: linear-gradient(90deg, #60a5fa, #ff7eb3);
     }
 
     .progress span.active {
@@ -131,38 +128,36 @@
       margin-bottom: 14px;
     }
 
-    .couple-art {
-      width: 100%;
-      height: 126px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(255, 95, 109, 0.18), rgba(138, 92, 246, 0.22), rgba(255, 195, 113, 0.18));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-      overflow: hidden;
-    }
-
-    .couple-art svg {
-      width: 100%;
-      height: 100%;
-    }
-
     h1 {
       font-size: 28px;
       line-height: 1.18;
       font-weight: 800;
       margin-bottom: 14px;
-      background: linear-gradient(90deg, #ffffff, #ffe3ec, #ffd3a5);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #ffffff;
     }
 
     .body-text {
       font-size: 16px;
       line-height: 1.62;
       color: var(--text-muted);
-      min-height: 148px;
+      margin-bottom: 16px;
+    }
+
+    /* Couple picture placed BELOW the text */
+    .couple-art {
+      width: 100%;
+      height: 136px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(139, 92, 246, 0.22), rgba(255, 107, 139, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .couple-art svg {
+      width: 100%;
+      height: 100%;
     }
 
     .choices {
@@ -184,9 +179,9 @@
     .btn:active { transform: scale(0.97); }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: #e6e8f8;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .btn-primary {
@@ -212,22 +207,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 22px;
+      margin-top: 20px;
       gap: 12px;
     }
 
     .counter {
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.78);
       font-weight: 600;
     }
 
     .ending-box {
-      margin-top: 18px;
+      margin-top: 16px;
       padding: 18px;
       border-radius: 20px;
-      background: linear-gradient(135deg, rgba(255, 77, 141, 0.24), rgba(255, 195, 113, 0.2));
-      border: 1px solid rgba(255, 190, 210, 0.45);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(255, 77, 141, 0.28), rgba(255, 195, 113, 0.22));
+      border: 1px solid rgba(255, 190, 210, 0.5);
       text-align: center;
       animation: popIn 0.35s ease;
     }
@@ -271,10 +266,10 @@
     <div class="progress" id="progressBar"></div>
     <div class="tag" id="slideTag"></div>
 
-    <div class="couple-art" id="coupleArt"></div>
-
     <h1 id="slideTitle"></h1>
     <p class="body-text" id="slideBody"></p>
+
+    <div class="couple-art" id="coupleArt"></div>
 
     <div id="interactiveArea"></div>
 
@@ -291,77 +286,111 @@
         tag: "SLIDE 1 • NEW YEAR",
         title: "Happy New Year, K-Sam",
         body: "Even though miles still separate us and we haven't had our first real hug yet, entering a brand-new year with you in my corner makes every single day feel brighter, warmer, and worth looking forward to.",
-        scene: "hug"
+        scene: "bridge"
       },
       {
         tag: "SLIDE 2 • DEEP GRATITUDE",
         title: "Thank you for your patience and heart",
         body: "I am endlessly grateful for the way you listen without judging me, for the gentleness in your voice when my thoughts get loud, and for making me feel genuinely valued even through a phone screen.",
-        scene: "hearts"
+        scene: "forehead"
       },
       {
         tag: "SLIDE 3 • EVERYDAY MAGIC",
         title: "Seven months of turning chats into home",
         body: "Thank you for every random meme, every long late-night talk that stretches past what we planned, and every small check-in that reminds me I'm never truly alone in this long-distance story.",
-        scene: "call"
+        scene: "videocall"
       },
       {
         tag: "SLIDE 4 • OUR TIMELINE",
         title: "May 6, May 18, and all our tomorrows",
         body: "We crossed paths online on May 6, our love anniversary started on May 18, and I thank the universe every day that my favorite chapter of this year turned into the foundation for next year and forever.",
-        scene: "timeline"
+        scene: "ribbon"
       },
       {
         tag: "SLIDE 5 • TEASING TIME",
         title: "The 18th midnight sleepover",
         body: "Every month on the 18th is our love anniversary, yet somehow your sleep schedule acts like midnight doesn't exist while I'm wide awake holding my wish, only for you to show up in the morning looking all innocent.",
-        scene: "moon"
+        scene: "pillows"
       },
       {
         tag: "SLIDE 6 • HALL OF FAME",
         title: "Once in seven months is still iconic",
         body: "Out of all seven months we've celebrated our love anniversary, you beat me to 12:00 AM literally once—and honestly, I'm still grateful for that one miracle while hoping the new year brings a sequel, K-Sam.",
-        scene: "spark"
+        scene: "midnight"
       },
       {
         tag: "SLIDE 7 • NEXT YEAR GOALS",
         title: "Growing stronger into next year",
         body: "Thank you for staying through the busy days, the distance, and my teasing; next year I want even more laughter, bigger dreams, faster midnight wishes on the 18th, and the day we finally meet in person.",
-        scene: "together"
+        scene: "walk"
       },
       {
         tag: "SLIDE 8 • FINAL QUESTION",
         title: "Will you be mine forever, K-Sam?",
         body: "After all the gratitude, memories, and love anniversaries we've shared, tell me—are you ready to walk into next year and forever right beside me?",
-        scene: "ring",
+        scene: "toast",
         isFinal: true
       }
     ];
 
-    // Couple-only SVG illustrations (zero family or group art)
+    // 8 distinct couple-only SVG illustrations (zero family or group art)
     function coupleSvg(scene) {
-      const heart = `<path d="M200 28 C192 17, 174 19, 174 33 C174 46, 200 60, 200 60 C200 60, 226 46, 226 33 C226 19, 208 17, 200 28 Z" fill="#ff5d8f"/>`;
-      const couple = `
-        <g transform="translate(115, 36)">
-          <circle cx="48" cy="24" r="16" fill="#ffd6ba"/>
-          <path d="M26 74 C26 50, 70 50, 70 74 Z" fill="#ff758f"/>
-          <circle cx="122" cy="24" r="16" fill="#f1c29b"/>
-          <path d="M100 74 C100 50, 144 50, 144 74 Z" fill="#7b61ff"/>
-          <path d="M68 58 Q85 45 102 58" stroke="#ffb3c6" stroke-width="5" fill="none" stroke-linecap="round"/>
-        </g>
-      `;
-      const extra = {
-        hug: `<circle cx="90" cy="40" r="4" fill="#fff"/><circle cx="310" cy="52" r="5" fill="#ffd166"/>`,
-        hearts: `<circle cx="155" cy="36" r="5" fill="#ff8fab"/><circle cx="245" cy="36" r="5" fill="#ffc371"/>`,
-        call: `<rect x="172" y="14" width="56" height="14" rx="7" fill="rgba(255,255,255,0.22)"/>`,
-        timeline: `<circle cx="120" cy="60" r="6" fill="#ffc371"/><line x1="126" y1="60" x2="274" y2="60" stroke="#ff8fab" stroke-width="3" stroke-dasharray="6 6"/><circle cx="280" cy="60" r="6" fill="#ff5d8f"/>`,
-        moon: `<path d="M312 24 A18 18 0 1 0 326 54 A14 14 0 1 1 312 24 Z" fill="#ffe066"/>`,
-        spark: `<polygon points="88,24 93,36 106,36 95,44 99,56 88,49 77,56 81,44 70,36 83,36" fill="#ffd166"/>`,
-        together: `<circle cx="200" cy="22" r="7" fill="#ff758f"/>`,
-        ring: `<circle cx="200" cy="30" r="14" stroke="#ffd166" stroke-width="5" fill="none"/><polygon points="200,10 207,17 200,24 193,17" fill="#90e0ef"/>`
-      }[scene] || "";
-
-      return `<svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">${extra}${couple}${heart}</svg>`;
+      const scenes = {
+        bridge: `
+          <path d="M40 106 Q200 44 360 106" stroke="#7dd3fc" stroke-width="4" fill="none" stroke-dasharray="7 6"/>
+          <circle cx="95" cy="54" r="14" fill="#ffd6ba"/><path d="M74 102 C74 78, 116 78, 116 102 Z" fill="#38bdf8"/>
+          <circle cx="305" cy="54" r="14" fill="#f1c29b"/><path d="M284 102 C284 78, 326 78, 326 102 Z" fill="#fb7185"/>
+          <path d="M200 32 C192 22, 178 24, 178 36 C178 47, 200 60, 200 60 C200 60, 222 47, 222 36 C222 24, 208 22, 200 32 Z" fill="#ff5d8f"/>
+        `,
+        forehead: `
+          <circle cx="176" cy="56" r="20" fill="#ffd6ba"/>
+          <circle cx="224" cy="56" r="20" fill="#e8b896"/>
+          <path d="M148 112 C148 84, 198 84, 198 112 Z" fill="#ff758f"/>
+          <path d="M202 112 C202 84, 252 84, 252 112 Z" fill="#60a5fa"/>
+          <circle cx="200" cy="24" r="8" fill="#ff5d8f"/><circle cx="172" cy="28" r="4" fill="#ffd166"/><circle cx="228" cy="28" r="4" fill="#ffd166"/>
+        `,
+        videocall: `
+          <rect x="115" y="18" width="170" height="92" rx="16" fill="rgba(15,23,42,0.72)" stroke="#93c5fd" stroke-width="2.5"/>
+          <circle cx="164" cy="56" r="13" fill="#ffd6ba"/><path d="M146 96 C146 76, 182 76, 182 96 Z" fill="#f472b6"/>
+          <circle cx="236" cy="56" r="13" fill="#f1c29b"/><path d="M218 96 C218 76, 254 76, 254 96 Z" fill="#38bdf8"/>
+          <path d="M200 44 C195 38, 187 39, 187 46 C187 53, 200 61, 200 61 C200 61, 213 53, 213 46 C213 39, 205 38, 200 44 Z" fill="#ff4d8d"/>
+        `,
+        ribbon: `
+          <path d="M74 66 C135 20, 265 112, 326 58" stroke="#f9a8d4" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="84" cy="64" r="22" fill="#2563eb" stroke="#bfdbfe" stroke-width="2"/>
+          <text x="84" y="69" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">May 6</text>
+          <circle cx="316" cy="60" r="24" fill="#db2777" stroke="#fbcfe8" stroke-width="2"/>
+          <text x="316" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">May 18</text>
+          <circle cx="200" cy="64" r="13" fill="#ffd6ba"/><circle cx="218" cy="64" r="13" fill="#f1c29b"/>
+        `,
+        pillows: `
+          <path d="M312 22 A16 16 0 1 0 326 48 A12 12 0 1 1 312 22 Z" fill="#fde047"/>
+          <rect x="108" y="64" width="84" height="36" rx="16" fill="#60a5fa" transform="rotate(-6 150 82)"/>
+          <rect x="206" y="64" width="84" height="36" rx="16" fill="#f472b6" transform="rotate(6 248 82)"/>
+          <circle cx="150" cy="54" r="12" fill="#ffd6ba"/><circle cx="248" cy="54" r="12" fill="#f1c29b"/>
+          <path d="M200 34 C194 27, 184 28, 184 37 C184 44, 200 53, 200 53 C200 53, 216 44, 216 37 C216 28, 206 27, 200 34 Z" fill="#ff5d8f"/>
+        `,
+        midnight: `
+          <circle cx="200" cy="56" r="32" fill="rgba(15,23,42,0.8)" stroke="#ffd166" stroke-width="3.5"/>
+          <line x1="200" y1="56" x2="200" y2="33" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="200" y1="56" x2="218" y2="56" stroke="#ff758f" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="122" cy="76" r="13" fill="#ffd6ba"/><path d="M105 110 C105 92, 139 92, 139 110 Z" fill="#38bdf8"/>
+          <circle cx="278" cy="76" r="13" fill="#f1c29b"/><path d="M261 110 C261 92, 295 92, 295 110 Z" fill="#fb7185"/>
+        `,
+        walk: `
+          <path d="M110 112 Q200 14 290 112" stroke="rgba(255,224,130,0.45)" stroke-width="4" fill="none"/>
+          <circle cx="176" cy="58" r="14" fill="#ffd6ba"/><path d="M156 108 C156 82, 196 82, 196 108 Z" fill="#ff758f"/>
+          <circle cx="224" cy="58" r="14" fill="#f1c29b"/><path d="M204 108 C204 82, 244 82, 244 108 Z" fill="#38bdf8"/>
+          <line x1="190" y1="92" x2="210" y2="92" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+        `,
+        toast: `
+          <circle cx="164" cy="68" r="24" stroke="#ffd166" stroke-width="5" fill="none"/>
+          <circle cx="236" cy="68" r="24" stroke="#ff758f" stroke-width="5" fill="none"/>
+          <polygon points="164,34 172,44 164,54 156,44" fill="#7dd3fc"/>
+          <path d="M200 32 C192 22, 178 24, 178 36 C178 47, 200 60, 200 60 C200 60, 222 47, 222 36 C222 24, 208 22, 200 32 Z" fill="#ff4d8d"/>
+        `
+      };
+      return `<svg viewBox="0 0 400 128" xmlns="http://www.w3.org/2000/svg">${scenes[scene] || scenes.bridge}</svg>`;
     }
 
     let currentIndex = 0;
@@ -382,14 +411,14 @@
     function spawnBurst(originEl) {
       const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2 };
       const symbols = ["❤️", "✨", "💖", "🎉", "🥂", "💫", "💕"];
-      for (let i = 0; i < 34; i++) {
+      for (let i = 0; i < 36; i++) {
         const el = document.createElement("div");
         el.className = "burst-piece";
         el.textContent = symbols[i % symbols.length];
         el.style.left = rect.left + rect.width / 2 + "px";
         el.style.top = rect.top + rect.height / 2 + "px";
-        el.style.setProperty("--dx", (Math.random() - 0.5) * 420 + "px");
-        el.style.setProperty("--dy", (Math.random() - 0.65) * 420 + "px");
+        el.style.setProperty("--dx", (Math.random() - 0.5) * 440 + "px");
+        el.style.setProperty("--dy", (Math.random() - 0.65) * 440 + "px");
         document.body.appendChild(el);
         setTimeout(() => el.remove(), 1600);
       }
@@ -406,9 +435,9 @@
         .join("");
 
       slideTag.textContent = s.tag;
-      coupleArt.innerHTML = coupleSvg(s.scene);
       slideTitle.textContent = s.title;
       slideBody.textContent = s.body;
+      coupleArt.innerHTML = coupleSvg(s.scene);
       counterText.textContent = `${currentIndex + 1} / ${slides.length}`;
       backBtn.disabled = currentIndex === 0;
       backBtn.style.opacity = currentIndex === 0 ? "0.45" : "1";
@@ -472,7 +501,7 @@
 
     // Populate ambient sparkles & sprinkles
     const fxLayer = document.getElementById("fxLayer");
-    const colors = ["#ff5d8f", "#ffd166", "#72efdd", "#c77dff", "#ff9f1c", "#ffffff"];
+    const colors = ["#38bdf8", "#ff5d8f", "#ffd166", "#c77dff", "#ff9f1c", "#ffffff"];
 
     for (let i = 0; i < 36; i++) {
       const sp = document.createElement("div");
